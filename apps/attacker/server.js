@@ -105,6 +105,7 @@ function createApp(options) {
 
   app.get("/collect", (req, res) => {
     config.state.lastStolenCookie = String(req.query.cookie || "");
+    res.setHeader("access-control-allow-origin", "*");
     res.status(204).end();
   });
 
